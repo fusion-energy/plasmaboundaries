@@ -121,9 +121,9 @@ def compute_N_i(params):
     elongation = params["elongation"]
 
     alpha = np.arcsin(triangularity)  # alpha
-    N_1 = -(1 + alpha)/(aspect_ratio*elongation**2)
-    N_2 = (1 - alpha)/(aspect_ratio*elongation**2)
-    N_3 = -elongation/(aspect_ratio*elongation*np.cos(alpha)**2)
+    N_1 = -(1 + alpha)**2/(aspect_ratio*elongation**2)
+    N_2 = (1 - alpha)**2/(aspect_ratio*elongation**2)
+    N_3 = -elongation/(aspect_ratio*np.cos(alpha)**2)
 
     return N_1, N_2, N_3
 
