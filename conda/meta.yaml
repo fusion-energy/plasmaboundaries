@@ -10,18 +10,20 @@ source:
 
 build:
   number: 0
-  script: python setup.py install --single-version-externally-managed --record=record.txt
+  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
 
 requirements:
   build:
     - python {{ python }}
-    - setuptools
+    - pip
+    - setuptools >=77
+    - setuptools-scm >=8
   run:
     - python
     - scipy >=1.7.0
     - numpy >=1.21.1
     - sympy >=1.8
-    - matplotlib >=3.4.2
+    - matplotlib >=3.8
 
 test:
   imports:
