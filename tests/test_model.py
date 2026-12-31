@@ -105,3 +105,18 @@ def test_double_null():
     for point_x, point_y in zip(x_test, y_test):
         val = GS_equation(psi_sp, A, x, y).subs(x, point_x).subs(y, point_y)
         assert np.isclose(float(val), 0)
+
+
+def test_separatrix_coordinates():
+    """The separatrix reaches the equatorial points of the plasma, which also
+    checks that the installed matplotlib has the contour methods it needs"""
+    params = {
+        "A": -0.155,
+        "aspect_ratio": 0.32,
+        "triangularity": 0.33,
+        "elongation": 1.7
+    }
+    points = plasmaboundaries.get_separatrix_coordinates(params, "non-null")
+    assert points.shape[1] == 2
+    assert np.isclose(points[:, 0].min(), 1 - 0.32, atol=0.01)
+    assert np.isclose(points[:, 0].max(), 1 + 0.32, atol=0.01)
